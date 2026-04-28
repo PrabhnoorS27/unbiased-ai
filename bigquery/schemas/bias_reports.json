@@ -1,0 +1,12 @@
+[
+  { "name": "input_text",       "type": "STRING",  "mode": "NULLABLE" },
+  { "name": "bias_type",        "type": "STRING",  "mode": "NULLABLE" },
+  { "name": "severity",         "type": "FLOAT",   "mode": "NULLABLE" },
+  { "name": "objectivity_score","type": "FLOAT",   "mode": "NULLABLE" },
+  { "name": "framing_techniques","type": "STRING", "mode": "REPEATED" },
+  { "name": "loaded_language",  "type": "STRING",  "mode": "REPEATED" },
+  { "name": "missing_context",  "type": "STRING",  "mode": "NULLABLE" },
+  { "name": "neutral_rewrite",  "type": "STRING",  "mode": "NULLABLE" },
+  { "name": "summary",          "type": "STRING",  "mode": "NULLABLE" },
+  { "name": "created_at",       "type": "TIMESTAMP","mode": "NULLABLE" }
+]

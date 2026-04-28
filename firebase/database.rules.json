@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "news_feed": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "$other": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    }
+  }
+}

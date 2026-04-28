@@ -1,0 +1,12 @@
+[
+  { "name": "file",             "type": "STRING",  "mode": "NULLABLE" },
+  { "name": "gcs_path",         "type": "STRING",  "mode": "NULLABLE" },
+  { "name": "bias_detected",    "type": "BOOLEAN", "mode": "NULLABLE" },
+  { "name": "bias_types",       "type": "STRING",  "mode": "REPEATED" },
+  { "name": "severity",         "type": "FLOAT",   "mode": "NULLABLE" },
+  { "name": "affected_groups",  "type": "STRING",  "mode": "REPEATED" },
+  { "name": "plain_english_summary","type":"STRING","mode": "NULLABLE" },
+  { "name": "recommended_actions","type":"STRING",  "mode": "REPEATED" },
+  { "name": "legal_risk",       "type": "STRING",  "mode": "NULLABLE" },
+  { "name": "created_at",       "type": "TIMESTAMP","mode": "NULLABLE" }
+]

@@ -1,0 +1,56 @@
+steps:
+  # Build backend Docker image
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - build
+      - -t
+      - "gcr.io/$PROJECT_ID/unbiased-ai-backend"
+      - ./backend
+
+  # Push backend image
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - push
+      - "gcr.io/$PROJECT_ID/unbiased-ai-backend"
+
+  # Deploy backend to Cloud Run
+  - name: "gcr.io/google.com/cloudsdktool/cloud-sdk"
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - unbiased-ai-backend
+      - --image=gcr.io/$PROJECT_ID/unbiased-ai-backend
+      - --region=us-central1
+      - --platform=managed
+      - --allow-unauthenticated
+
+  # Install frontend deps
+  - name: "node:18"
+    dir: frontend
+    entrypoint: npm
+    args: [install]
+
+  # Build React
+  - name: "node:18"
+    dir: frontend
+    entrypoint: npm
+    args: [run, build]
+    env:
+      - "REACT_APP_BACKEND_URL=https://unbiased-ai-backend-${_REGION}-${PROJECT_ID}.a.run.app"
+
+  # Deploy frontend to Firebase
+  - name: "gcr.io/google.com/cloudsdktool/cloud-sdk"
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        npm install -g firebase-tools
+        firebase deploy --only hosting --project $PROJECT_ID
+    dir: frontend
+
+images:
+  - "gcr.io/$PROJECT_ID/unbiased-ai-backend"
+
+substitutions:
+  _REGION: us-central1

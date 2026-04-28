@@ -1,0 +1,24 @@
+#!/bin/bash
+set -e
+
+source ../.env 2>/dev/null || true
+
+echo "📦 Installing frontend dependencies..."
+cd ../frontend
+npm install
+
+echo "🔨 Building React app..."
+REACT_APP_BACKEND_URL="${CLOUD_RUN_BACKEND_URL}" \
+REACT_APP_FIREBASE_API_KEY="${REACT_APP_FIREBASE_API_KEY}" \
+REACT_APP_FIREBASE_AUTH_DOMAIN="${REACT_APP_FIREBASE_AUTH_DOMAIN}" \
+REACT_APP_FIREBASE_PROJECT_ID="${REACT_APP_FIREBASE_PROJECT_ID}" \
+REACT_APP_FIREBASE_STORAGE_BUCKET="${REACT_APP_FIREBASE_STORAGE_BUCKET}" \
+REACT_APP_FIREBASE_MESSAGING_SENDER_ID="${REACT_APP_FIREBASE_MESSAGING_SENDER_ID}" \
+REACT_APP_FIREBASE_APP_ID="${REACT_APP_FIREBASE_APP_ID}" \
+REACT_APP_FIREBASE_DATABASE_URL="${REACT_APP_FIREBASE_DATABASE_URL}" \
+npm run build
+
+echo "🚀 Deploying to Firebase Hosting..."
+firebase deploy --only hosting
+
+echo "✅ Frontend deployed."

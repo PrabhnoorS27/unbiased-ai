@@ -1,0 +1,12 @@
+[
+  { "name": "bias_summary",     "type": "STRING",  "mode": "NULLABLE" },
+  { "name": "bias_type",        "type": "STRING",  "mode": "NULLABLE" },
+  { "name": "policy_title",     "type": "STRING",  "mode": "NULLABLE" },
+  { "name": "description",      "type": "STRING",  "mode": "NULLABLE" },
+  { "name": "economic_impact",  "type": "STRING",  "mode": "NULLABLE" },
+  { "name": "social_impact",    "type": "STRING",  "mode": "NULLABLE" },
+  { "name": "confidence_score", "type": "FLOAT",   "mode": "NULLABLE" },
+  { "name": "potential_risks",  "type": "STRING",  "mode": "REPEATED" },
+  { "name": "citations",        "type": "STRING",  "mode": "REPEATED" },
+  { "name": "created_at",       "type": "TIMESTAMP","mode": "NULLABLE" }
+]
